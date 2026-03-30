@@ -32,6 +32,10 @@ func onTrayReady() {
 
 	mSettings := systray.AddMenuItem("Настройки...", "Кривая яркости")
 	mPause := systray.AddMenuItem("Пауза", "Приостановить автояркость")
+	mAutoStart := systray.AddMenuItem("Автозапуск", "Запускать при входе в Windows")
+	if isAutoStartEnabled() {
+		mAutoStart.Check()
+	}
 	systray.AddSeparator()
 	mResetCal := systray.AddMenuItem("Сбросить калибровку", "Удалить сохранённую кривую яркости")
 	systray.AddSeparator()
@@ -56,6 +60,16 @@ func onTrayReady() {
 		select {
 		case trayPauseCh <- struct{}{}:
 		default:
+		}
+	})
+
+	mAutoStart.Click(func() {
+		if isAutoStartEnabled() {
+			setAutoStart(false)
+			mAutoStart.Uncheck()
+		} else {
+			setAutoStart(true)
+			mAutoStart.Check()
 		}
 	})
 

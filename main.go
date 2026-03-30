@@ -12,6 +12,18 @@ import (
 )
 
 func main() {
+	// Handle install/uninstall flags
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "-install", "--install":
+			doInstall()
+			return
+		case "-uninstall", "--uninstall":
+			doUninstall()
+			return
+		}
+	}
+
 	// Log to file for diagnostics
 	logFile, err := os.OpenFile(filepath.Join(exeDir(), "als-brightness.log"), os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
 	if err == nil {
